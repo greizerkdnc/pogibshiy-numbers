@@ -3,243 +3,464 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#080808">
 <title>POGIBSHIY NUMBERS®</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#080808;
+  --panel:#11110f;
+  --gold:#d8ad55;
+  --gold2:#f5d58b;
+  --muted:#77746c;
+  --line:#29251d;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:#eee;font-family:Arial,sans-serif;padding:18px}
-header{text-align:center;padding:25px 0}
-.logo{font-size:22px;font-weight:900;letter-spacing:3px}
-.sub{font-size:9px;color:#777;letter-spacing:4px;margin-top:8px}
-.balance{max-width:480px;margin:10px auto 20px;background:#141414;border:1px solid #292929;border-radius:15px;padding:18px}
-.small{color:#777;font-size:10px;letter-spacing:2px}
-.money{font-size:30px;font-weight:900;margin-top:8px}
-.money span{color:#999;font-size:14px}
-nav{max-width:480px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.tab{background:#151515;color:#999;border:1px solid #292929;border-radius:9px;padding:13px 4px;font-size:10px;font-weight:bold}
-.tab.active{background:#eee;color:#080808}
-.page{max-width:480px;margin:22px auto}
-.hidden{display:none!important}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.card{background:#131313;border:1px solid #292929;border-radius:14px;padding:15px;text-align:center}
-.emoji{font-size:40px;margin:10px}
-.card h3{font-size:12px;letter-spacing:2px}
-.price{color:#aaa;font-size:13px;margin:10px}
-button{cursor:pointer}
-.action{width:100%;padding:13px;border:0;border-radius:9px;background:#eee;color:#080808;font-weight:900;font-size:11px;letter-spacing:1px}
-.action:disabled{opacity:.3}
-.item{background:#141414;border:1px solid #292929;border-radius:12px;padding:15px;margin-bottom:9px}
-.itemtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.num{font-size:15px;font-weight:bold;overflow-wrap:anywhere}
-.rarity{font-size:10px;font-weight:bold;letter-spacing:1px}
-.sell{margin-top:13px;background:#222;color:white;border:1px solid #333}
-.empty{text-align:center;color:#666;padding:35px 10px}
-.stat{background:#141414;border:1px solid #292929;padding:16px;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between}
-.history{font-size:12px;color:#bbb;padding:13px 0;border-bottom:1px solid #292929}
-footer{text-align:center;color:#444;font-size:9px;letter-spacing:2px;margin:45px 0 20px}
+body{
+  margin:0;background:var(--bg);color:#f5f1e8;
+  font-family:Inter,Arial,sans-serif;min-height:100vh;
+}
+button{font:inherit;cursor:pointer}
+.app{max-width:480px;margin:auto;padding:20px 16px 100px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.logo{font-size:15px;font-weight:900;letter-spacing:1.5px}
+.logo span{color:var(--gold)}
+.balance{
+  border:1px solid #554323;background:#17130c;
+  padding:10px 13px;border-radius:12px;color:var(--gold2);
+  font-size:13px;font-weight:800;
+}
+.balance small{color:#8f805e;font-weight:600}
+.page{display:none}
+.page.active{display:block}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:800}
+h1{font-size:29px;line-height:1.1;margin:9px 0 7px;font-weight:900}
+.subtitle{font-size:12px;color:#8b887f;line-height:1.6}
+.case-stage{
+  margin:25px 0 18px;padding:27px 18px 22px;
+  border:1px solid #554323;border-radius:23px;
+  background:radial-gradient(ellipse at 50% 30%,#3b2b12 0%,#17130c 42%,#0d0d0c 78%);
+  text-align:center;position:relative;overflow:hidden;
+}
+.case-stage:before{
+  content:"";position:absolute;inset:8px;border:1px solid #8e6c32;
+  border-radius:17px;opacity:.35;pointer-events:none;
+}
+.case-icon{font-size:76px;filter:drop-shadow(0 8px 18px #000);margin:7px 0 12px}
+.case-name{font-weight:900;letter-spacing:2px;color:var(--gold2);font-size:19px}
+.case-desc{font-size:11px;color:#a49a85;margin-top:7px}
+.gold-btn{
+  width:100%;border:0;border-radius:12px;padding:16px;
+  color:#17120a;font-weight:900;letter-spacing:1px;
+  background:linear-gradient(110deg,#a87b2e,#f1d28a,#b88735);
+  box-shadow:0 5px 25px #c4933030;
+}
+.gold-btn:active{transform:scale(.98)}
+.gold-btn:disabled{opacity:.35;cursor:not-allowed}
+.free-btn{
+  width:100%;margin-top:10px;padding:13px;border-radius:12px;
+  border:1px solid #514124;background:#17130d;color:var(--gold2);
+  font-weight:800;font-size:12px;
+}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}
+.section-title strong{font-size:13px;letter-spacing:1px}
+.section-title span{font-size:10px;color:var(--muted)}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.case-card{
+  border:1px solid var(--line);border-radius:15px;padding:14px;
+  background:linear-gradient(145deg,#171612,#0e0e0d);
+}
+.case-card.selected{border-color:var(--gold);background:#1b170f}
+.case-card .emoji{font-size:27px}
+.case-card b{display:block;font-size:12px;margin:9px 0 4px}
+.case-card small{color:#a18a5e;font-size:11px}
+.case-card button{
+  margin-top:12px;width:100%;padding:10px;border-radius:9px;
+  border:1px solid #594625;background:#211a0e;color:var(--gold2);
+  font-size:11px;font-weight:800;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.stat{background:#11110f;border:1px solid var(--line);padding:13px 8px;border-radius:12px;text-align:center}
+.stat b{display:block;font-size:17px;color:var(--gold2)}
+.stat small{font-size:9px;color:var(--muted);letter-spacing:.5px}
+.nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:10;
+  display:flex;justify-content:center;background:#0d0d0df2;
+  border-top:1px solid #29251d;padding:10px 5px max(10px,env(safe-area-inset-bottom));
+  backdrop-filter:blur(16px);
+}
+.nav-inner{width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr)}
+.nav button{border:0;background:none;color:#77746c;font-size:10px;font-weight:700;padding:8px 2px}
+.nav button span{display:block;font-size:19px;margin-bottom:5px}
+.nav button.active{color:var(--gold2)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-top:12px}
+.item{
+  border:1px solid var(--line);background:#11110f;border-radius:14px;
+  padding:14px;margin:10px 0;
+}
+.item-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.phone{font-size:16px;font-weight:900;letter-spacing:1px}
+.rarity{font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.item-meta{display:flex;justify-content:space-between;color:#8b887f;font-size:10px;margin-top:9px}
+.item-actions{display:flex;gap:8px;margin-top:12px}
+.item-actions button{flex:1;padding:10px;border-radius:9px;font-size:10px;font-weight:800}
+.sell{background:#201a0e;border:1px solid #6c5126;color:var(--gold2)}
+.keep{background:#191919;border:1px solid #333;color:#aaa}
+.empty{text-align:center;padding:35px 15px;color:#777;font-size:12px}
+.profile-number{font-size:32px;font-weight:900;color:var(--gold2);margin:7px 0}
+.table-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #26231d;font-size:12px}
+.table-row:last-child{border:0}
+.muted{color:var(--muted)}
+.notice{font-size:10px;line-height:1.6;color:#77746c;margin-top:15px}
+.overlay{
+  position:fixed;inset:0;background:#000e;z-index:20;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.overlay.show{display:flex}
+.result-box{
+  width:100%;max-width:390px;border:1px solid #8c6b31;
+  border-radius:22px;padding:25px 18px;text-align:center;
+  background:radial-gradient(ellipse at top,#352710,#11110f 65%);
+}
+.result-box .big-phone{font-size:22px;font-weight:900;letter-spacing:1px;margin:18px 0}
+.result-box .big-emoji{font-size:60px}
+.result-box .rarity{font-size:13px;margin:10px}
+.result-box button{margin-top:18px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.opening{animation:pulse .55s infinite}
+.common{color:#aaa}
+.uncommon{color:#70c88a}
+.rare{color:#54a9ff}
+.superrare{color:#9b83ff}
+.epic{color:#d17aff}
+.mythic{color:#ff70bb}
+.legendary{color:#ffb347}
+.ancient{color:#ff765c}
+.divine{color:#f5d58b}
+.secret{color:#fff; text-shadow:0 0 12px #fff}
 </style>
 </head>
 <body>
-
+<div class="app">
 <header>
-<div class="logo">POGIBSHIY NUMBERS®</div>
-<div class="sub">ANONYMOUS IDENTITY LAB</div>
+  <div class="logo">POGIBSHIY <span>NUMBERS®</span></div>
+  <div class="balance">◈ <span id="balance">2 000</span> <small>PGB</small></div>
 </header>
 
-<div class="balance">
-<div class="small">YOUR BALANCE</div>
-<div class="money"><span id="balance">2 000</span> <span>PGB</span></div>
+<section class="page active" id="home">
+  <div class="eyebrow">COLLECT. OPEN. OWN.</div>
+  <h1>ТВОЯ КОЛЛЕКЦИЯ<br>НАЧИНАЕТСЯ ЗДЕСЬ</h1>
+  <div class="subtitle">Открывай кейсы, собирай редкие комбинации и пополняй свою коллекцию.</div>
+
+  <div class="case-stage" id="mainStage">
+    <div class="case-icon" id="mainEmoji">🗝️</div>
+    <div class="case-name" id="mainCaseName">STANDARD CASE</div>
+    <div class="case-desc" id="mainCasePrice">100 PGB · Обычный кейс</div>
+    <div style="height:18px"></div>
+    <button class="gold-btn" id="openBtn" onclick="openCase()">ОТКРЫТЬ КЕЙС</button>
+    <button class="free-btn" id="freeBtn" onclick="openFree()">✦ ЗАБРАТЬ БЕСПЛАТНЫЙ КЕЙС</button>
+  </div>
+
+  <div class="section-title"><strong>ВЫБРАТЬ КЕЙС</strong><span>4 КАТЕГОРИИ</span></div>
+  <div class="case-grid" id="caseGrid"></div>
+
+  <div class="stats">
+    <div class="stat"><b id="totalOpened">0</b><small>ОТКРЫТО</small></div>
+    <div class="stat"><b id="totalOwned">0</b><small>В КОЛЛЕКЦИИ</small></div>
+    <div class="stat"><b id="totalSold">0</b><small>ПРОДАНО</small></div>
+  </div>
+  <div class="notice">Все номера в игре являются вымышленными коллекционными комбинациями. Они не являются действующими телефонными номерами и не принимают SMS.</div>
+</section>
+
+<section class="page" id="collection">
+  <div class="eyebrow">YOUR INVENTORY</div>
+  <h1>КОЛЛЕКЦИЯ</h1>
+  <div class="subtitle">Твои найденные номера.</div>
+  <div class="section-title"><strong>МОИ НОМЕРА</strong><span id="collectionCount">0 ПРЕДМЕТОВ</span></div>
+  <div id="inventory"></div>
+</section>
+
+<section class="page" id="profile">
+  <div class="eyebrow">PLAYER ACCOUNT</div>
+  <h1>ПРОФИЛЬ</h1>
+  <div class="panel">
+    <div class="muted" style="font-size:10px;letter-spacing:2px">ТВОЙ БАЛАНС</div>
+    <div class="profile-number"><span id="profileBalance">2 000</span> PGB</div>
+    <div class="muted" style="font-size:11px">POGIBSHIY PLAYER</div>
+  </div>
+  <div class="panel">
+    <div class="table-row"><span class="muted">Всего открыто кейсов</span><b id="pOpened">0</b></div>
+    <div class="table-row"><span class="muted">Номеров в коллекции</span><b id="pOwned">0</b></div>
+    <div class="table-row"><span class="muted">Продано номеров</span><b id="pSold">0</b></div>
+    <div class="table-row"><span class="muted">Всего заработано</span><b id="pEarned">0 PGB</b></div>
+  </div>
+  <div class="panel">
+    <div class="section-title" style="margin-top:0"><strong>ПРАВИЛА</strong></div>
+    <div class="notice" style="margin:0">
+      • Стартовый баланс — 2 000 PGB.<br>
+      • Один бесплатный кейс в сутки.<br>
+      • Каждая сотая попытка даёт бонус удачи ×5.<br>
+      • Продажа номеров системе без комиссии.<br>
+      • Игровые PGB не являются реальными деньгами.
+    </div>
+  </div>
+</section>
+
+<section class="page" id="odds">
+  <div class="eyebrow">DROP RATES</div>
+  <h1>РЕДКОСТИ</h1>
+  <div class="subtitle">Базовые шансы выпадения в Standard Case.</div>
+  <div class="panel" id="oddsList"></div>
+  <div class="notice">На каждой сотой попытке шанс выпадения редких предметов временно усиливается в пять раз. Итоговые вероятности нормализуются до 100%.</div>
+</section>
 </div>
 
-<nav>
-<button class="tab active" onclick="page('shop',this)">SHOP</button>
-<button class="tab" onclick="page('inventory',this)">INVENTORY</button>
-<button class="tab" onclick="page('profile',this)">PROFILE</button>
-<button class="tab" onclick="page('history',this)">HISTORY</button>
-<button class="tab" onclick="page('sellinfo',this)">SELL INFO</button>
+<nav class="nav">
+ <div class="nav-inner">
+  <button class="active" onclick="showPage('home',this)"><span>⌂</span>ГЛАВНАЯ</button>
+  <button onclick="showPage('collection',this)"><span>▤</span>КОЛЛЕКЦИЯ</button>
+  <button onclick="showPage('odds',this)"><span>✧</span>РЕДКОСТИ</button>
+  <button onclick="showPage('profile',this)"><span>◉</span>ПРОФИЛЬ</button>
+ </div>
 </nav>
 
-<section id="shop" class="page">
-<div class="small" style="margin-bottom:13px">SELECT YOUR CASE</div>
-<div class="grid" id="cases"></div>
-<div id="result" class="card hidden" style="margin-top:15px">
-<div class="small">YOU RECEIVED</div>
-<div class="num" id="wonNumber" style="font-size:23px;margin:18px 0"></div>
-<div id="wonRarity" class="rarity"></div>
-<button class="action" style="margin-top:18px" onclick="hideResult()">CONTINUE</button>
+<div class="overlay" id="resultOverlay">
+ <div class="result-box">
+  <div class="eyebrow">CASE OPENED</div>
+  <div class="big-emoji" id="resultEmoji">📦</div>
+  <div class="rarity" id="resultRarity">COMMON</div>
+  <div class="big-phone" id="resultPhone">+7 000 000-00-00</div>
+  <div class="subtitle" id="resultInfo">Новый номер добавлен в коллекцию</div>
+  <button class="gold-btn" onclick="closeResult()">ЗАБРАТЬ</button>
+ </div>
 </div>
-</section>
-
-<section id="inventory" class="page hidden">
-<div class="small" style="margin-bottom:15px">YOUR COLLECTION</div>
-<div id="items"></div>
-</section>
-
-<section id="profile" class="page hidden">
-<div class="small" style="margin-bottom:15px">PLAYER PROFILE</div>
-<div class="stat"><span>Balance</span><b id="profileBalance">2 000 PGB</b></div>
-<div class="stat"><span>Numbers owned</span><b id="owned">0</b></div>
-<div class="stat"><span>Numbers sold</span><b id="sold">0</b></div>
-<div class="stat"><span>Total earned</span><b id="earned">0 PGB</b></div>
-</section>
-
-<section id="history" class="page hidden">
-<div class="small" style="margin-bottom:15px">TRANSACTION HISTORY</div>
-<div id="logs"></div>
-</section>
-
-<section id="sellinfo" class="page hidden">
-<div class="small" style="margin-bottom:15px">SELLING SYSTEM</div>
-<div class="card" style="text-align:left">
-<h3>SELL YOUR NUMBER</h3>
-<p class="small" style="line-height:1.8">
-COMMON: 50–560 PGB<br>
-RARE: 250–1 257 PGB<br>
-EPIC: 1 000–67 676 PGB<br>
-LEGENDARY: 2 500–25 000 000 PGB
-</p>
-<p class="small">0% COMMISSION. The selling price is randomly generated within the rarity range.</p>
-</div>
-</section>
-
-<footer>POGIBSHIY NOCHIU® · 2026</footer>
 
 <script>
-const cases=[
-{name:"COMMON",price:100,emoji:"📦",color:"#aaa",weights:[75,20,4,1]},
-{name:"RARE",price:500,emoji:"💠",color:"#579cff",weights:[30,50,17,3]},
-{name:"EPIC",price:1500,emoji:"🔮",color:"#bb7cff",weights:[10,30,45,15]},
-{name:"LEGENDARY",price:5000,emoji:"👑",color:"#e5b34f",weights:[2,8,25,65]}
+const CASES = [
+ {id:"standard",name:"STANDARD CASE",price:100,emoji:"📦",desc:"Обычный кейс"},
+ {id:"premium",name:"PREMIUM CASE",price:500,emoji:"💼",desc:"Премиальный кейс"},
+ {id:"elite",name:"ELITE CASE",price:1500,emoji:"👑",desc:"Элитный кейс"},
+ {id:"royal",name:"ROYAL CASE",price:5000,emoji:"🏆",desc:"Королевский кейс"}
 ];
 
-const rarity=[
-{name:"COMMON",color:"#aaa",min:50,max:560},
-{name:"RARE",color:"#579cff",min:250,max:1257},
-{name:"EPIC",color:"#bb7cff",min:1000,max:67676},
-{name:"LEGENDARY",color:"#e5b34f",min:2500,max:25000000}
+const RARITIES = [
+ {id:"common",name:"Common",chance:45,min:50,max:150,color:"#aaa",emoji:"⚪"},
+ {id:"uncommon",name:"Uncommon",chance:25,min:100,max:300,color:"#70c88a",emoji:"🟢"},
+ {id:"rare",name:"Rare",chance:15,min:250,max:700,color:"#54a9ff",emoji:"🔵"},
+ {id:"superrare",name:"Super Rare",chance:8,min:500,max:1500,color:"#9b83ff",emoji:"🟣"},
+ {id:"epic",name:"Epic",chance:4,min:1000,max:5000,color:"#d17aff",emoji:"💜"},
+ {id:"mythic",name:"Mythic",chance:1.8,min:3000,max:15000,color:"#ff70bb",emoji:"💗"},
+ {id:"legendary",name:"Legendary",chance:.8,min:10000,max:50000,color:"#ffb347",emoji:"🟠"},
+ {id:"ancient",name:"Ancient",chance:.3,min:30000,max:150000,color:"#ff765c",emoji:"🔴"},
+ {id:"divine",name:"Divine",chance:.09,min:100000,max:500000,color:"#f5d58b",emoji:"✨"},
+ {id:"secret",name:"Secret",chance:.01,min:500000,max:2000000,color:"#fff",emoji:"🌌"}
 ];
 
-let balance=Number(localStorage.getItem("pn_balance")??2000);
-let inventory=JSON.parse(localStorage.getItem("pn_inventory")||"[]");
-let history=JSON.parse(localStorage.getItem("pn_history")||"[]");
-let totalSold=Number(localStorage.getItem("pn_sold")||0);
-let totalEarned=Number(localStorage.getItem("pn_earned")||0);
-let busy=false;
+const COUNTRIES = [
+ {flag:"🇷🇺",code:"+7",format:"000 000-XX-XX"},
+ {flag:"🇺🇸",code:"+1",format:"000-000-XXXX"},
+ {flag:"🇬🇧",code:"+44",format:"0000-000-XXX"},
+ {flag:"🇩🇪",code:"+49",format:"000-000-XXXX"},
+ {flag:"🇫🇷",code:"+33",format:"0 00 00-XX-XX"},
+ {flag:"🇦🇪",code:"+971",format:"00-000-XXXX"},
+ {flag:"🇯🇵",code:"+81",format:"00-0000-XXXX"},
+ {flag:"🇰🇿",code:"+7",format:"000 000-XX-XX"},
+ {flag:"🌐",code:"+888",format:"000-000-XXXX"}
+];
 
+let state = loadState();
+let selectedCase = "standard";
+let lastResult = null;
+
+function freshState(){
+ return {
+  balance:2000,inventory:[],opened:0,sold:0,earned:0,
+  lastFree:"",history:[]
+ };
+}
+function loadState(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("pogibshiy_numbers_v1"));
+  if(saved && typeof saved.balance==="number") return {...freshState(),...saved};
+ }catch(e){}
+ return freshState();
+}
 function save(){
-localStorage.setItem("pn_balance",balance);
-localStorage.setItem("pn_inventory",JSON.stringify(inventory));
-localStorage.setItem("pn_history",JSON.stringify(history));
-localStorage.setItem("pn_sold",totalSold);
-localStorage.setItem("pn_earned",totalEarned);
-render();
+ localStorage.setItem("pogibshiy_numbers_v1",JSON.stringify(state));
+ render();
 }
-
-function fmt(n){return Number(n).toLocaleString("ru-RU")}
-
+function fmt(n){return Math.floor(n).toLocaleString("ru-RU")}
+function today(){return new Date().toLocaleDateString("en-CA")}
+function getCase(){return CASES.find(c=>c.id===selectedCase)}
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ render();
+}
+function chooseCase(id){
+ selectedCase=id;
+ render();
+}
 function renderCases(){
-document.getElementById("cases").innerHTML=cases.map((c,i)=>`
-<div class="card">
-<div class="emoji">${c.emoji}</div>
-<h3 style="color:${c.color}">${c.name}</h3>
-<div class="price">${fmt(c.price)} PGB</div>
-<button class="action" onclick="openCase(${i})">OPEN CASE</button>
-</div>`).join("");
+ document.getElementById("caseGrid").innerHTML=CASES.map(c=>`
+ <div class="case-card ${selectedCase===c.id?"selected":""}">
+  <div class="emoji">${c.emoji}</div>
+  <b>${c.name}</b>
+  <small>${fmt(c.price)} PGB</small>
+  <button onclick="chooseCase('${c.id}')">${selectedCase===c.id?"ВЫБРАН":"ВЫБРАТЬ"}</button>
+ </div>`).join("");
+ const c=getCase();
+ document.getElementById("mainEmoji").textContent=c.emoji;
+ document.getElementById("mainCaseName").textContent=c.name;
+ document.getElementById("mainCasePrice").textContent=fmt(c.price)+" PGB · "+c.desc;
+ document.getElementById("openBtn").textContent="ОТКРЫТЬ ЗА "+fmt(c.price)+" PGB";
+ document.getElementById("openBtn").disabled=state.balance<c.price;
+ const freeReady=state.lastFree!==today();
+ document.getElementById("freeBtn").disabled=!freeReady;
+ document.getElementById("freeBtn").textContent=freeReady?"✦ ЗАБРАТЬ БЕСПЛАТНЫЙ КЕЙС":"✓ БЕСПЛАТНЫЙ КЕЙС УЖЕ ПОЛУЧЕН";
 }
-
-function numberGen(){
-let d=Array.from({length:9},()=>Math.floor(Math.random()*10));
-return "+888 "+d.slice(0,3).join("")+" "+d.slice(3,6).join("")+" "+d.slice(6).join("");
+function weightedRarity(){
+ const lucky=(state.opened+1)%100===0;
+ let weights=RARITIES.map((r,i)=>i===0?r.chance:r.chance*(lucky?5:1));
+ const total=weights.reduce((a,b)=>a+b,0);
+ let roll=Math.random()*total;
+ for(let i=0;i<weights.length;i++){
+  roll-=weights[i];
+  if(roll<=0) return {rarity:RARITIES[i],lucky};
+ }
+ return {rarity:RARITIES[0],lucky};
 }
-
-function pick(weights){
-let r=Math.random()*100;
-for(let i=0;i<weights.length;i++){
-r-=weights[i];
-if(r<=0)return i;
+function randomDigits(n){return Array.from({length:n},()=>Math.floor(Math.random()*10)).join("")}
+function makeNumber(){
+ const c=COUNTRIES[Math.floor(Math.random()*COUNTRIES.length)];
+ let digits=randomDigits(10);
+ // Игровые номера намеренно содержат нерабочий префикс 000.
+ let tail=digits.slice(3);
+ let body;
+ switch(c.code){
+  case "+7": body=`000 ${tail.slice(0,3)}-${tail.slice(3,5)}-${tail.slice(5,7)}`;break;
+  case "+1": body=`000-000-${tail.slice(0,4)}`;break;
+  case "+44": body=`0000-000-${tail.slice(0,3)}`;break;
+  case "+49": body=`000-000-${tail.slice(0,4)}`;break;
+  case "+33": body=`0 00 00-${tail.slice(0,2)}-${tail.slice(2,4)}`;break;
+  case "+971": body=`00-000-${tail.slice(0,4)}`;break;
+  case "+81": body=`00-0000-${tail.slice(0,4)}`;break;
+  default: body=`000-000-${tail.slice(0,4)}`;
+ }
+ return `${c.flag} ${c.code} ${body}`;
 }
-return 0;
+function openCase(){
+ const c=getCase();
+ if(state.balance<c.price){alert("Недостаточно PGB для открытия этого кейса.");return}
+ state.balance-=c.price;
+ openReward(c.name);
 }
-
-function openCase(i){
-if(busy)return;
-let c=cases[i];
-if(balance<c.price){alert("NOT ENOUGH PGB");return;}
-balance-=c.price;
-busy=true;
-save();
-let result=document.getElementById("result");
-let num=document.getElementById("wonNumber");
-let rar=document.getElementById("wonRarity");
-result.classList.remove("hidden");
-num.textContent="OPENING...";
-rar.textContent="...";
-let ticks=0;
-let spin=setInterval(()=>{
-num.textContent=numberGen();
-ticks++;
-if(ticks>=20){
-clearInterval(spin);
-let r=pick(c.weights);
-let won={id:Date.now()+Math.random(),number:numberGen(),rarity:rarity[r].name,color:rarity[r].color};
-inventory.unshift(won);
-history.unshift("OPEN CASE: "+won.rarity+" · "+won.number);
-num.textContent=won.number;
-rar.textContent=won.rarity;
-rar.style.color=won.color;
-busy=false;
-save();
+function openFree(){
+ if(state.lastFree===today()){alert("Бесплатный кейс уже получен сегодня.");return}
+ state.lastFree=today();
+ openReward("FREE CASE");
 }
-},100);
+function openReward(source){
+ const result=weightedRarity();
+ const number=makeNumber();
+ const item={
+  id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+  number,rarity:result.rarity.id,
+  source,created:new Date().toISOString()
+ };
+ state.opened++;
+ state.inventory.unshift(item);
+ state.history.unshift({type:"open",number,rarity:result.rarity.name});
+ state.history=state.history.slice(0,30);
+ save();
+ lastResult=item;
+ const stage=document.getElementById("mainStage");
+ stage.classList.add("opening");
+ setTimeout(()=>stage.classList.remove("opening"),650);
+ document.getElementById("resultEmoji").textContent=result.rarity.emoji;
+ document.getElementById("resultRarity").textContent=result.rarity.name+(result.lucky?" · LUCKY ×5":"");
+ document.getElementById("resultRarity").className="rarity "+result.rarity.id;
+ document.getElementById("resultPhone").textContent=number;
+ document.getElementById("resultInfo").textContent=result.lucky
+  ?"Сработал бонус удачи! Номер добавлен в коллекцию."
+  :"Номер добавлен в твою коллекцию.";
+ document.getElementById("resultOverlay").classList.add("show");
 }
-
-function sell(id){
-let index=inventory.findIndex(x=>String(x.id)===String(id));
-if(index<0)return;
-let item=inventory[index];
-let r=rarity.find(x=>x.name===item.rarity);
-let price=Math.floor(Math.random()*(r.max-r.min+1))+r.min;
-if(!confirm("Продать "+item.number+" за "+fmt(price)+" PGB?"))return;
-inventory.splice(index,1);
-balance+=price;
-totalSold++;
-totalEarned+=price;
-history.unshift("SOLD: "+item.number+" · +"+fmt(price)+" PGB");
-save();
+function closeResult(){
+ document.getElementById("resultOverlay").classList.remove("show");
 }
-
-function page(id,btn){
-document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
-btn.classList.add("active");
+function sellItem(id){
+ const index=state.inventory.findIndex(x=>x.id===id);
+ if(index<0)return;
+ const item=state.inventory[index];
+ const rarity=RARITIES.find(r=>r.id===item.rarity);
+ let payout=Math.floor(rarity.min+Math.random()*(rarity.max-rarity.min+1));
+ // Дополнительная игровая ценность за повторяющиеся цифры в номере.
+ const digits=item.number.replace(/\D/g,"").slice(-6);
+ if(/(\d)\1{2,}/.test(digits)) payout=Math.floor(payout*1.25);
+ if(!confirm(`Продать номер ${item.number} системе за ${fmt(payout)} PGB?`))return;
+ state.inventory.splice(index,1);
+ state.balance+=payout;
+ state.sold++;
+ state.earned+=payout;
+ state.history.unshift({type:"sell",number:item.number,payout});
+ state.history=state.history.slice(0,30);
+ save();
 }
-
+function renderInventory(){
+ const root=document.getElementById("inventory");
+ document.getElementById("collectionCount").textContent=state.inventory.length+" ПРЕДМЕТОВ";
+ if(!state.inventory.length){
+  root.innerHTML='<div class="empty">Коллекция пока пуста.<br>Открой свой первый кейс.</div>';
+  return;
+ }
+ root.innerHTML=state.inventory.map(item=>{
+  const r=RARITIES.find(x=>x.id===item.rarity);
+  return `<div class="item">
+   <div class="item-top">
+    <div class="phone">${item.number}</div>
+    <div class="rarity ${r.id}">${r.name}</div>
+   </div>
+   <div class="item-meta"><span>${r.emoji} ${item.source}</span><span>Коллекционный предмет</span></div>
+   <div class="item-actions">
+    <button class="sell" onclick="sellItem('${item.id}')">ПРОДАТЬ СИСТЕМЕ</button>
+    <button class="keep" onclick="copyNumber('${item.id}')">КОПИРОВАТЬ</button>
+   </div>
+  </div>`;
+ }).join("");
+}
+function copyNumber(id){
+ const item=state.inventory.find(x=>x.id===id);
+ if(!item)return;
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  navigator.clipboard.writeText(item.number).then(()=>alert("Скопировано")).catch(()=>alert(item.number));
+ }else alert(item.number);
+}
+function renderOdds(){
+ document.getElementById("oddsList").innerHTML=RARITIES.map(r=>`
+ <div class="table-row">
+  <span class="rarity ${r.id}">${r.emoji} ${r.name}</span>
+  <b>${r.chance}%</b>
+ </div>`).join("");
+}
 function render(){
-document.getElementById("balance").textContent=fmt(balance);
-document.getElementById("profileBalance").textContent=fmt(balance)+" PGB";
-document.getElementById("owned").textContent=inventory.length;
-document.getElementById("sold").textContent=totalSold;
-document.getElementById("earned").textContent=fmt(totalEarned)+" PGB";
-
-let items=document.getElementById("items");
-items.innerHTML=inventory.length?inventory.map(x=>`
-<div class="item">
-<div class="itemtop">
-<div class="num">${x.number}</div>
-<div class="rarity" style="color:${x.color}">${x.rarity}</div>
-</div>
-<button class="action sell" onclick="sell('${x.id}')">SELL NUMBER</button>
-</div>`).join(""):'<div class="empty">YOUR COLLECTION IS EMPTY</div>';
-
-document.getElementById("logs").innerHTML=history.length?
-history.slice(0,60).map(x=>`<div class="history">${x}</div>`).join(""):'<div class="empty">NO TRANSACTIONS YET</div>';
+ document.getElementById("balance").textContent=fmt(state.balance);
+ document.getElementById("profileBalance").textContent=fmt(state.balance);
+ document.getElementById("totalOpened").textContent=fmt(state.opened);
+ document.getElementById("totalOwned").textContent=fmt(state.inventory.length);
+ document.getElementById("totalSold").textContent=fmt(state.sold);
+ document.getElementById("pOpened").textContent=fmt(state.opened);
+ document.getElementById("pOwned").textContent=fmt(state.inventory.length);
+ document.getElementById("pSold").textContent=fmt(state.sold);
+ document.getElementById("pEarned").textContent=fmt(state.earned)+" PGB";
+ renderCases();
+ renderInventory();
 }
-
-function hideResult(){document.getElementById("result").classList.add("hidden");}
-
-renderCases();
+renderOdds();
 render();
 </script>
 </body>
